@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071211"/>
+      <stop offset="100%" stop-color="#0a191b"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg3)"/>
+  <rect width="800" height="450" fill="url(#glow3)"/>
+  <!-- Radar Rings -->
+  <circle cx="400" cy="225" r="155" stroke="#10b981" stroke-opacity="0.16" stroke-dasharray="6 6"/>
+  <circle cx="400" cy="225" r="105" stroke="#22d3ee" stroke-opacity="0.22"/>
+  <circle cx="400" cy="225" r="55" stroke="#10b981" stroke-opacity="0.35"/>
+  <!-- Road / Route Path -->
+  <path d="M120 330 Q 280 280, 400 225 T 680 120" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/>
+  <!-- Center GPS Pin -->
+  <circle cx="400" cy="225" r="14" fill="#10b981"/>
+  <circle cx="400" cy="225" r="24" stroke="#10b981" stroke-opacity="0.5" stroke-width="2"/>
+  <!-- Floating Telemetry Cards -->
+  <rect x="95" y="75" width="190" height="74" rx="14" fill="#0d191b" stroke="#10b981" stroke-opacity="0.4"/>
+  <text x="115" y="103" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">ESP32 + GPS</text>
+  <text x="115" y="127" fill="#d1fae5" font-family="sans-serif" font-size="13">Live Vehicle Tracking</text>
+
+  <rect x="515" y="300" width="195" height="74" rx="14" fill="#0d191b" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <text x="535" y="328" fill="#22d3ee" font-family="monospace" font-size="12" font-weight="bold">SMART PARKING</text>
+  <text x="535" y="352" fill="#e0f2fe" font-family="sans-serif" font-size="13">Pothole Alert: Active</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d0a16"/>
+      <stop offset="100%" stop-color="#160f24"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg2)"/>
+  <rect width="800" height="450" fill="url(#glow2)"/>
+  <!-- Mockup Card -->
+  <rect x="120" y="65" width="560" height="320" rx="18" fill="#13101e" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+  <!-- Left Product Cards -->
+  <rect x="150" y="95" width="230" height="120" rx="14" fill="#1b152b" stroke="#a855f7" stroke-opacity="0.35"/>
+  <circle cx="195" cy="145" r="24" fill="#f472b6" fill-opacity="0.2" stroke="#f472b6" stroke-opacity="0.6"/>
+  <path d="M180 150 C180 138, 210 138, 210 150 Z" fill="#f472b6"/>
+  <rect x="235" y="130" width="120" height="10" rx="5" fill="#ffffff" fill-opacity="0.8"/>
+  <rect x="235" y="150" width="80" height="8" rx="4" fill="#c084fc" fill-opacity="0.6"/>
+  <rect x="235" y="170" width="60" height="16" rx="8" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-opacity="0.5"/>
+
+  <rect x="150" y="232" width="230" height="120" rx="14" fill="#1b152b" stroke="#ffffff" stroke-opacity="0.1"/>
+  <circle cx="195" cy="282" r="24" fill="#fbbf24" fill-opacity="0.2" stroke="#fbbf24" stroke-opacity="0.6"/>
+  <rect x="235" y="267" width="110" height="10" rx="5" fill="#ffffff" fill-opacity="0.75"/>
+  <rect x="235" y="287" width="90" height="8" rx="4" fill="#ffffff" fill-opacity="0.25"/>
+  <rect x="235" y="307" width="64" height="16" rx="8" fill="#a855f7" fill-opacity="0.25" stroke="#a855f7" stroke-opacity="0.5"/>
+
+  <!-- Right Billing Summary -->
+  <rect x="405" y="95" width="245" height="257" rx="14" fill="#0f0c18" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="430" y="128" fill="#e9d5ff" font-family="monospace" font-size="14" font-weight="bold">ORDER &amp; BILLING</text>
+  <path d="M430 144H625" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="430" y="164" width="130" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+  <rect x="580" y="164" width="45" height="8" rx="4" fill="#c084fc" fill-opacity="0.6"/>
+  <rect x="430" y="190" width="110" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+  <rect x="580" y="190" width="45" height="8" rx="4" fill="#c084fc" fill-opacity="0.6"/>
+  <rect x="430" y="216" width="140" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+  <rect x="580" y="216" width="45" height="8" rx="4" fill="#c084fc" fill-opacity="0.6"/>
+  <path d="M430 250H625" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="430" y="280" fill="#ffffff" font-family="monospace" font-size="13">Dynamic Total</text>
+  <rect x="430" y="302" width="195" height="32" rx="16" fill="#a855f7" fill-opacity="0.85"/>
+  <text x="485" y="323" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="bold">Confirm Order</text>
+</svg>
