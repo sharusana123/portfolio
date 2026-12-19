@@ -68,7 +68,7 @@ export default function Experience() {
                 {exp.highlights.map((bullet, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-2.5 text-sm text-zinc-400 leading-relaxed"
+                    className="flex items-start gap-2.5 text-sm md:text-base text-zinc-400 leading-relaxed"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 shrink-0" />
                     <span>{bullet}</span>

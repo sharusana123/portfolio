@@ -54,10 +54,10 @@ export default function CertificationsHackathons() {
                     {cert.tag}
                   </span>
                 </div>
-                <h4 className="text-sm md:text-base font-semibold text-white">
+                <h4 className="text-base md:text-lg font-bold text-white">
                   {cert.title}
                 </h4>
-                <p className="text-xs text-zinc-400 mt-1">{cert.issuer}</p>
+                <p className="text-sm text-zinc-400 mt-1">{cert.issuer}</p>
               </div>
             ))}
           </div>
@@ -94,10 +94,10 @@ export default function CertificationsHackathons() {
                     {hack.year}
                   </span>
                 </div>
-                <h4 className="text-sm md:text-base font-semibold text-white">
+                <h4 className="text-base md:text-lg font-bold text-white">
                   {hack.title}
                 </h4>
-                <p className="text-xs text-zinc-400 mt-1">{hack.venue}</p>
+                <p className="text-sm text-zinc-400 mt-1">{hack.venue}</p>
               </div>
             ))}
           </div>

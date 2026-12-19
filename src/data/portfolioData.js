@@ -10,7 +10,7 @@ export const profile = {
   ],
   location: "Madurai, Tamil Nadu",
   phone: "+91 7200677406",
-  email: "sharusana28@gmil.com",
+  email: "sharusana28@gmail.com",
   availability: "Open to Java & Backend Developer Roles",
   summary:
     "Java Developer and B.Tech student skilled in Core Java, Spring Boot, JDBC, REST APIs, SQL and PostgreSQL. Experience developing applications with object-oriented programming, CRUD operations and backend logic. Also developed Python-based PDF processing tools and improved UI/UX at Simmatrix Academy.",
@@ -140,6 +140,23 @@ export const experiences = [
 ];
 
 export const projects = [
+  {
+    id: "rapl-learning",
+    title: "RAPL Learning App",
+    image: "/images/project-library.jpg",
+    category: "Java & Backend",
+    tagline: "Interactive developer tutorials, live browser playground & structured learning docs.",
+    stack: ["Java", "Web App", "Interactive Docs", "Playground UI"],
+    summary:
+      "Designed an interactive learning platform featuring structured tutorials, a live browser coding playground, and quick reference documentation for clean developer onboarding.",
+    highlights: [
+      "Organized Docs, Tutorials, Playground, and Reference navigation in a clean sidebar layout.",
+      "Built interactive tutorial cards with hands-on browser coding workflows.",
+      "Streamlined developer learning with quick keyboard search and clear lesson tracks.",
+    ],
+    accent: "from-blue-500/20 to-indigo-500/20",
+    borderAccent: "hover:border-blue-500/45",
+  },
   {
     id: "library-management",
     title: "Library Management System",

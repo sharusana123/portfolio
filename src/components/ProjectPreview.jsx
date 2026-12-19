@@ -1,224 +1,301 @@
-import { Activity, BookOpen, CakeSlice, MapPin, ShieldCheck, ShoppingBag, Thermometer } from "lucide-react";
+import {
+  Activity,
+  BookOpen,
+  CakeSlice,
+  CheckCircle2,
+  Code2,
+  MapPin,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  Terminal,
+} from "lucide-react";
 
 export default function ProjectPreview({ projectId }) {
-  if (projectId === "library-management") {
+  // 1. RAPL Learning App — Developer Docs & Tutorials Sidebar Template
+  if (projectId === "rapl-learning") {
     return (
-      <div className="w-full h-full bg-[#090d16] p-3 flex flex-col justify-between select-none">
-        {/* Browser Chrome */}
-        <div className="flex items-center justify-between px-3 py-1.5 rounded-t-lg bg-white/[0.04] border border-white/10">
+      <div className="w-full h-full bg-[#f8fafc] text-zinc-900 flex flex-col select-none">
+        {/* Top Browser Bar */}
+        <div className="px-4 py-2.5 bg-white border-b border-zinc-200 flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
-            <span className="w-2 h-2 rounded-full bg-[#ffbd2e]" />
-            <span className="w-2 h-2 rounded-full bg-[#27c93f]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
           </div>
-          <span className="text-[10px] font-mono text-zinc-400 bg-black/40 px-2.5 py-0.5 rounded">
-            library-portal.app/books
+          <span className="text-[10px] font-mono text-zinc-500 bg-zinc-100 px-3 py-0.5 rounded-full">
+            rapl.dev/tutorials
           </span>
-          <span className="text-[9px] font-mono text-emerald-400">Spring Boot</span>
+          <span className="text-[10px] font-bold text-indigo-600">v2.0</span>
         </div>
 
-        {/* Website Body */}
-        <div className="flex-1 bg-[#0d1322] border-x border-b border-white/10 rounded-b-lg p-3 flex flex-col justify-between gap-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-md bg-blue-500/20 border border-blue-400/30 flex items-center justify-center">
-                <BookOpen className="w-3.5 h-3.5 text-blue-400" />
-              </div>
-              <div>
-                <div className="text-[11px] font-bold text-white">Library Catalog</div>
-                <div className="text-[9px] text-zinc-400">100+ Active Records • PostgreSQL</div>
-              </div>
+        {/* Sidebar + Tutorials Content */}
+        <div className="flex-1 flex overflow-hidden">
+          <div className="w-20 bg-white border-r border-zinc-200 p-2.5 flex flex-col gap-2 text-[10px] font-medium text-zinc-500">
+            <div className="text-xs font-extrabold text-indigo-600 mb-1">RAPL</div>
+            <div className="px-2 py-1 rounded-md">Docs</div>
+            <div className="px-2 py-1 rounded-md bg-indigo-50 text-indigo-600 font-semibold">
+              Tutorials
             </div>
-            <span className="text-[9px] px-2 py-0.5 rounded bg-blue-600 text-white font-medium">
-              + Add Book
-            </span>
+            <div className="px-2 py-1 rounded-md">Playground</div>
+            <div className="px-2 py-1 rounded-md">Reference</div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
-            {[
-              { title: "Clean Code", author: "R. Martin", status: "Available" },
-              { title: "Spring in Action", author: "C. Walls", status: "Issued" },
-              { title: "Effective Java", author: "J. Bloch", status: "Available" },
-            ].map((b) => (
-              <div
-                key={b.title}
-                className="p-2 rounded-md bg-white/[0.03] border border-white/10 space-y-1"
-              >
-                <div className="text-[10px] font-semibold text-white truncate">{b.title}</div>
-                <div className="text-[8px] text-zinc-400">{b.author}</div>
-                <span
-                  className={`inline-block text-[8px] font-mono px-1.5 py-0.5 rounded ${
-                    b.status === "Available"
-                      ? "bg-emerald-500/15 text-emerald-300"
-                      : "bg-amber-500/15 text-amber-300"
-                  }`}
-                >
-                  {b.status}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (projectId === "cake-shop") {
-    return (
-      <div className="w-full h-full bg-[#0b0d14] p-3 flex flex-col justify-between select-none">
-        {/* Browser Chrome */}
-        <div className="flex items-center justify-between px-3 py-1.5 rounded-t-lg bg-white/[0.04] border border-white/10">
-          <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
-            <span className="w-2 h-2 rounded-full bg-[#ffbd2e]" />
-            <span className="w-2 h-2 rounded-full bg-[#27c93f]" />
-          </div>
-          <span className="text-[10px] font-mono text-zinc-400 bg-black/40 px-2.5 py-0.5 rounded">
-            cakeshop-pos.app/orders
-          </span>
-          <span className="text-[9px] font-mono text-blue-300">Core Java</span>
-        </div>
-
-        {/* Website Body */}
-        <div className="flex-1 bg-[#10131f] border-x border-b border-white/10 rounded-b-lg p-3 flex flex-col justify-between gap-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-md bg-blue-500/20 border border-blue-400/30 flex items-center justify-center">
-                <CakeSlice className="w-3.5 h-3.5 text-blue-300" />
-              </div>
-              <div>
-                <div className="text-[11px] font-bold text-white">Artisan Cake Store</div>
-                <div className="text-[9px] text-zinc-400">Dynamic Pricing &amp; Billing</div>
-              </div>
+          <div className="flex-1 p-3.5 flex flex-col justify-between gap-3">
+            <div>
+              <h4 className="text-sm font-extrabold text-zinc-900">Tutorials</h4>
+              <p className="text-[10px] text-zinc-500 mt-0.5 leading-snug">
+                Learn core Java &amp; web concepts directly in your browser.
+              </p>
             </div>
-            <div className="flex items-center gap-1 text-[9px] px-2 py-0.5 rounded bg-blue-600 text-white font-medium">
-              <ShoppingBag className="w-2.5 h-2.5" />
-              <span>Order (3)</span>
-            </div>
-          </div>
 
-          <div className="grid grid-cols-3 gap-2">
-            {[
-              { name: "Choco Truffle", price: "₹650" },
-              { name: "Red Velvet", price: "₹780" },
-              { name: "Blueberry", price: "₹720" },
-            ].map((c) => (
-              <div
-                key={c.name}
-                className="p-2 rounded-md bg-white/[0.03] border border-white/10 space-y-1"
-              >
-                <div className="text-[10px] font-semibold text-white truncate">{c.name}</div>
-                <div className="text-[10px] font-mono text-blue-300">{c.price}</div>
-                <div className="text-[8px] text-center py-0.5 rounded bg-white/10 text-zinc-200">
-                  + Add
+            <div className="space-y-2.5">
+              <div className="rounded-xl bg-white border border-zinc-200 p-2.5 shadow-sm flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-lg bg-zinc-900 text-white flex items-center justify-center shrink-0">
+                  <Terminal className="w-4 h-4 text-indigo-400" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-bold text-zinc-900">Browser Playground</div>
+                  <div className="text-[9px] text-indigo-600 font-medium">Start coding →</div>
                 </div>
               </div>
-            ))}
+
+              <div className="rounded-xl bg-white border border-zinc-200 p-2.5 shadow-sm flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                  <Code2 className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-bold text-zinc-900">RAPL AI Tutor</div>
+                  <div className="text-[9px] text-indigo-600 font-medium">Guided lessons →</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     );
   }
 
-  if (projectId === "smart-hospital-drive") {
+  // 2. Library Management System — Searchable Catalog & Records Table Template
+  if (projectId === "library-management") {
     return (
-      <div className="w-full h-full bg-[#070d16] p-3 flex flex-col justify-between select-none">
-        {/* Browser Chrome */}
-        <div className="flex items-center justify-between px-3 py-1.5 rounded-t-lg bg-white/[0.04] border border-white/10">
-          <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
-            <span className="w-2 h-2 rounded-full bg-[#ffbd2e]" />
-            <span className="w-2 h-2 rounded-full bg-[#27c93f]" />
-          </div>
-          <span className="text-[10px] font-mono text-zinc-400 bg-black/40 px-2.5 py-0.5 rounded">
-            hospital-drive.iot/live
-          </span>
-          <span className="text-[9px] font-mono text-emerald-400">GPS Live</span>
-        </div>
-
-        {/* Website Body */}
-        <div className="flex-1 bg-[#0b1320] border-x border-b border-white/10 rounded-b-lg p-3 flex flex-col justify-between gap-2">
+      <div className="w-full h-full bg-[#0f172a] text-white flex flex-col justify-between p-4 select-none">
+        {/* Header + Search */}
+        <div className="space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-md bg-blue-500/20 border border-blue-400/30 flex items-center justify-center">
-                <MapPin className="w-3.5 h-3.5 text-blue-400" />
+              <div className="w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-400/30 flex items-center justify-center">
+                <BookOpen className="w-3.5 h-3.5 text-sky-400" />
               </div>
-              <div>
-                <div className="text-[11px] font-bold text-white">Smart Hospital Drive</div>
-                <div className="text-[9px] text-zinc-400">ESP32 Vehicle &amp; Parking Telemetry</div>
-              </div>
+              <span className="text-xs font-bold tracking-tight">LibraryDB Admin</span>
             </div>
             <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              Route Clear
+              PostgreSQL
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <div className="p-2 rounded-md bg-white/[0.03] border border-white/10">
-              <div className="text-[9px] font-mono text-blue-300">PARKING ZONES</div>
-              <div className="text-xs font-bold text-white mt-0.5">4 / 6 Open</div>
-              <div className="text-[8px] text-zinc-400 mt-0.5">Bay A1, A2 Available</div>
-            </div>
-            <div className="p-2 rounded-md bg-white/[0.03] border border-white/10">
-              <div className="text-[9px] font-mono text-sky-300">POTHOLE SENSOR</div>
-              <div className="text-xs font-bold text-white mt-0.5">Active Scan</div>
-              <div className="text-[8px] text-emerald-400 mt-0.5">GPS Synced</div>
-            </div>
+          <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10px] text-slate-400">
+            <Search className="w-3.5 h-3.5 text-sky-400" />
+            <span>Search 100+ books, ISBN, authors...</span>
           </div>
         </div>
-      </div>
-    );
-  }
 
-  return (
-    <div className="w-full h-full bg-[#080c15] p-3 flex flex-col justify-between select-none">
-      {/* Browser Chrome */}
-      <div className="flex items-center justify-between px-3 py-1.5 rounded-t-lg bg-white/[0.04] border border-white/10">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
-          <span className="w-2 h-2 rounded-full bg-[#ffbd2e]" />
-          <span className="w-2 h-2 rounded-full bg-[#27c93f]" />
-        </div>
-        <span className="text-[10px] font-mono text-zinc-400 bg-black/40 px-2.5 py-0.5 rounded">
-          milk-monitor.iot/sensors
-        </span>
-        <span className="text-[9px] font-mono text-emerald-400">ESP32</span>
-      </div>
-
-      {/* Website Body */}
-      <div className="flex-1 bg-[#0c1220] border-x border-b border-white/10 rounded-b-lg p-3 flex flex-col justify-between gap-2">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-blue-500/20 border border-blue-400/30 flex items-center justify-center">
-              <Activity className="w-3.5 h-3.5 text-blue-400" />
-            </div>
-            <div>
-              <div className="text-[11px] font-bold text-white">Milk Quality Monitor</div>
-              <div className="text-[9px] text-zinc-400">Real-Time Multi-Sensor Feed</div>
-            </div>
-          </div>
-          <span className="inline-flex items-center gap-1 text-[9px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">
-            <ShieldCheck className="w-2.5 h-2.5" />
-            Grade A
-          </span>
-        </div>
-
-        <div className="grid grid-cols-4 gap-1.5">
+        {/* Records List */}
+        <div className="space-y-2 my-3">
           {[
-            { label: "pH", val: "6.7" },
-            { label: "TDS", val: "310" },
-            { label: "GAS", val: "OK" },
-            { label: "TEMP", val: "4.2°C" },
-          ].map((s) => (
+            { title: "Atomic Habits", id: "#BK-104", status: "Available", badge: "bg-emerald-500/15 text-emerald-300" },
+            { title: "The Alchemist", id: "#BK-118", status: "Issued", badge: "bg-amber-500/15 text-amber-300" },
+            { title: "Deep Work", id: "#BK-142", status: "Available", badge: "bg-emerald-500/15 text-emerald-300" },
+            { title: "Ikigai", id: "#BK-167", status: "Reserved", badge: "bg-sky-500/15 text-sky-300" },
+          ].map((book) => (
             <div
-              key={s.label}
-              className="p-2 rounded-md bg-white/[0.03] border border-white/10 text-center"
+              key={book.id}
+              className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-800/60 border border-slate-700/70"
             >
-              <div className="text-[8px] font-mono text-blue-300">{s.label}</div>
-              <div className="text-[11px] font-bold text-white mt-0.5">{s.val}</div>
+              <div>
+                <div className="text-[11px] font-semibold text-white">{book.title}</div>
+                <div className="text-[9px] font-mono text-slate-400">{book.id} • REST API</div>
+              </div>
+              <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full ${book.badge}`}>
+                {book.status}
+              </span>
             </div>
           ))}
         </div>
+
+        {/* Footer Strip */}
+        <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-2 border-t border-slate-800">
+          <span>Total: 124 Records</span>
+          <span className="text-sky-400">JDBC Connected</span>
+        </div>
+      </div>
+    );
+  }
+
+  // 3. Cake Shop Application — Artisan Storefront & Live Cart Template
+  if (projectId === "cake-shop") {
+    return (
+      <div className="w-full h-full bg-[#fffaf5] text-stone-900 flex flex-col justify-between p-4 select-none">
+        {/* Store Header */}
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="text-[10px] font-mono uppercase tracking-wider text-rose-500">
+              Artisan Bakery
+            </div>
+            <div className="text-sm font-extrabold text-stone-900">Sweet Crust POS</div>
+          </div>
+          <div className="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
+            <ShoppingBag className="w-4 h-4" />
+          </div>
+        </div>
+
+        {/* Featured Item Banner */}
+        <div className="rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 p-3.5 text-white shadow-md my-2">
+          <div className="flex items-center justify-between">
+            <div>
+              <span className="text-[9px] font-mono uppercase bg-white/20 px-2 py-0.5 rounded-full">
+                Best Seller
+              </span>
+              <div className="text-sm font-extrabold mt-1">Belgian Choco Truffle</div>
+              <div className="text-[11px] text-rose-50">Dynamic Size Pricing • 1 kg</div>
+            </div>
+            <CakeSlice className="w-8 h-8 text-white/90" />
+          </div>
+        </div>
+
+        {/* Menu List */}
+        <div className="space-y-2">
+          {[
+            { name: "Red Velvet Classic", price: "₹780", qty: "1x" },
+            { name: "Blueberry Cheesecake", price: "₹850", qty: "1x" },
+          ].map((item) => (
+            <div
+              key={item.name}
+              className="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-stone-200 shadow-sm"
+            >
+              <div>
+                <div className="text-[11px] font-bold text-stone-900">{item.name}</div>
+                <div className="text-[10px] text-stone-500">{item.price}</div>
+              </div>
+              <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600">
+                {item.qty} Added
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Checkout Bar */}
+        <div className="mt-2 rounded-xl bg-stone-900 text-white px-3.5 py-2.5 flex items-center justify-between">
+          <div>
+            <div className="text-[9px] text-stone-400">SQL Billing Total</div>
+            <div className="text-xs font-extrabold">₹1,630.00</div>
+          </div>
+          <span className="text-[10px] font-semibold px-3 py-1 rounded-full bg-rose-500 text-white">
+            Generate Bill
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  // 4. Smart Hospital Drive — GPS Map & Road Telemetry Template
+  if (projectId === "smart-hospital-drive") {
+    return (
+      <div className="w-full h-full bg-[#090d16] text-white flex flex-col justify-between p-4 select-none">
+        {/* Top Navigation Bar */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-xs font-bold">Hospital Drive GPS</span>
+          </div>
+          <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+            ESP32 Active
+          </span>
+        </div>
+
+        {/* Stylized Map / Radar Box */}
+        <div className="relative flex-1 my-3 rounded-2xl bg-[#0e1628] border border-blue-500/20 overflow-hidden flex items-center justify-center p-3">
+          {/* Grid lines */}
+          <div
+            className="absolute inset-0 opacity-20"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, #3b82f6 1px, transparent 1px), linear-gradient(to bottom, #3b82f6 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
+            }}
+          />
+          {/* Radar Circle */}
+          <div className="w-28 h-28 rounded-full border border-emerald-400/30 flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full border border-blue-400/40 flex items-center justify-center">
+              <div className="w-6 h-6 rounded-full bg-emerald-400/20 border border-emerald-400 flex items-center justify-center">
+                <MapPin className="w-3.5 h-3.5 text-emerald-300" />
+              </div>
+            </div>
+          </div>
+          <span className="absolute bottom-2.5 left-3 text-[9px] font-mono bg-black/70 px-2 py-0.5 rounded text-emerald-300">
+            9.9252° N, 78.1198° E
+          </span>
+        </div>
+
+        {/* Bottom Telemetry Split */}
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="rounded-xl bg-white/[0.04] border border-white/10 p-2.5">
+            <div className="text-[9px] font-mono text-zinc-400">PARKING BAY</div>
+            <div className="text-xs font-bold text-emerald-400 mt-0.5">Bay A1 Open</div>
+          </div>
+          <div className="rounded-xl bg-white/[0.04] border border-white/10 p-2.5">
+            <div className="text-[9px] font-mono text-zinc-400">POTHOLE SCAN</div>
+            <div className="text-xs font-bold text-blue-300 mt-0.5">Road Clear</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 5. Milk Quality Detection System — Kept Exactly the Same
+  return (
+    <div className="w-full h-full bg-white text-zinc-900 flex flex-col justify-between p-5 select-none">
+      <div className="rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 p-4 text-white space-y-2 shadow-lg">
+        <div className="flex items-center justify-between">
+          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/20">
+            Grade A Pure
+          </span>
+          <ShieldCheck className="w-4 h-4 text-white" />
+        </div>
+        <div className="text-lg font-extrabold tracking-tight">Milk Quality Monitor</div>
+        <div className="text-xs text-blue-50">ESP32 Multi-Sensor Telemetry</div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3 my-3">
+        {[
+          { icon: Activity, label: "pH Level", sub: "6.7 pH", color: "text-blue-600 bg-blue-50" },
+          { icon: Sparkles, label: "TDS Value", sub: "310 ppm", color: "text-sky-600 bg-sky-50" },
+          { icon: ShieldCheck, label: "Gas Sensor", sub: "Normal", color: "text-emerald-600 bg-emerald-50" },
+          { icon: Activity, label: "Temperature", sub: "4.2 °C", color: "text-indigo-600 bg-indigo-50" },
+        ].map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.label}
+              className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-3.5 flex flex-col items-center text-center gap-1.5 shadow-sm"
+            >
+              <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${item.color}`}>
+                <Icon className="w-4 h-4" />
+              </div>
+              <div className="text-xs font-bold text-zinc-900">{item.label}</div>
+              <div className="text-[10px] text-zinc-500">{item.sub}</div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 flex items-center justify-between">
+        <div>
+          <div className="text-xs font-bold text-zinc-900">Quality Status</div>
+          <div className="text-[10px] text-zinc-500">Live sensor calibration</div>
+        </div>
+        <span className="text-[10px] font-mono font-semibold text-emerald-600">VERIFIED</span>
       </div>
     </div>
   );

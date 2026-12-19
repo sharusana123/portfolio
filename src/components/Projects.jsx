@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, X } from "lucide-react";
 import { projects } from "../data/portfolioData";
 import ProjectPreview from "./ProjectPreview";
 
@@ -22,7 +22,7 @@ export default function Projects() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.5 }}
-        className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+        className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16"
       >
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-400 mb-2">
@@ -52,90 +52,99 @@ export default function Projects() {
         </div>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* Editorial One-After-Another Showcase */}
+      <div className="space-y-24">
         {visibleProjects.map((project, idx) => (
           <motion.div
             key={project.id}
-            initial={{ opacity: 0, scale: 0.92, y: 24 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ type: "spring", stiffness: 220, damping: 20, delay: idx * 0.08 }}
-            onClick={() => setSelectedProject(project)}
-            className={`group glass-card rounded-2xl overflow-hidden cursor-pointer transition-all hover:-translate-y-1 flex flex-col ${project.borderAccent}`}
+            transition={{ duration: 0.55, delay: idx * 0.05 }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
           >
-            {/* Project Website Preview */}
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0a0a0f] border-b border-white/10">
-              <div className="w-full h-full group-hover:scale-[1.03] transition-transform duration-500 ease-out">
-                <ProjectPreview projectId={project.id} />
-              </div>
-              <span className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/75 backdrop-blur-md border border-blue-500/30 text-blue-300">
-                {project.category}
-              </span>
-              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-zinc-300 group-hover:text-white transition-colors">
-                View
-                <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </span>
-            </div>
+            {/* Left Side: Bold Editorial Title, Summary, Pills & Explore CTA */}
+            <div className="lg:col-span-6 space-y-6">
+              <h3 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.05]">
+                {project.title}
+              </h3>
 
-            {/* Clean Card Body */}
-            <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-              <div>
-                <h3 className="text-xl font-bold text-white mb-1.5 group-hover:text-blue-300 transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-sm text-zinc-400 leading-relaxed">
-                  {project.tagline}
-                </p>
+              <div className="space-y-4 text-zinc-400 text-base md:text-lg leading-relaxed max-w-xl">
+                <p>{project.tagline}</p>
+                <p>{project.summary}</p>
               </div>
 
-              <div className="flex flex-wrap gap-2 pt-1">
+              {/* Uppercase Monospace Stack Pills */}
+              <div className="flex flex-wrap gap-2.5 pt-1">
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs font-mono px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-300"
+                    className="text-xs font-mono uppercase tracking-wider px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300"
                   >
                     {tech}
                   </span>
                 ))}
+              </div>
+
+              {/* Circular Arrow + EXPLORE CASE STUDY */}
+              <div className="pt-3">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  className="group inline-flex items-center gap-4 text-xs font-mono uppercase tracking-[0.2em] text-white hover:text-blue-400 transition-colors cursor-pointer"
+                >
+                  <span className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center group-hover:border-blue-400 group-hover:bg-blue-500/10 transition-all">
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                  <span>Explore Case Study</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Right Side: Tilted Floating Device App Frame */}
+            <div className="lg:col-span-6 flex justify-center lg:justify-end relative">
+              <div className="absolute inset-0 bg-blue-600/10 blur-[100px] rounded-full pointer-events-none" />
+              <div
+                onClick={() => setSelectedProject(project)}
+                className="relative w-full max-w-[340px] rounded-[28px] border-[6px] border-zinc-800/90 shadow-[0_30px_80px_rgba(0,0,0,0.8)] overflow-hidden rotate-2 hover:rotate-0 transition-transform duration-500 ease-out cursor-pointer"
+              >
+                <ProjectPreview projectId={project.id} />
               </div>
             </div>
           </motion.div>
         ))}
       </div>
 
-      {/* Project Detail Modal */}
+      {/* Case Study Detail Modal */}
       {selectedProject && (
         <div
           className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
           onClick={() => setSelectedProject(null)}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.88, y: 20 }}
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 260, damping: 22 }}
             className="w-full max-w-xl rounded-2xl bg-[#101015] border border-white/15 overflow-hidden shadow-2xl relative"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-[16/9] w-full bg-[#0a0a0f] border-b border-white/10">
-              <ProjectPreview projectId={selectedProject.id} />
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 p-2 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedProject(null)}
+              className="absolute top-5 right-5 z-10 p-2 rounded-xl bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+              aria-label="Close modal"
+            >
+              <X className="w-4 h-4" />
+            </button>
 
             <div className="p-6 md:p-8">
               <span className="font-mono text-xs uppercase tracking-wider text-blue-400">
                 {selectedProject.category}
               </span>
-              <h3 className="text-2xl font-bold text-white mt-1 mb-2">
+              <h3 className="text-2xl md:text-3xl font-bold text-white mt-1 mb-3">
                 {selectedProject.title}
               </h3>
-              <p className="text-sm text-zinc-400 mb-6">
+              <p className="text-sm md:text-base text-zinc-400 mb-6 leading-relaxed">
                 {selectedProject.summary}
               </p>
 
@@ -146,9 +155,9 @@ export default function Projects() {
                 {selectedProject.highlights.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2.5 text-sm text-zinc-300"
+                    className="flex items-start gap-2.5 text-sm md:text-base text-zinc-300"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -158,7 +167,7 @@ export default function Projects() {
                 {selectedProject.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs font-mono px-2.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/25 text-blue-300"
+                    className="text-xs font-mono uppercase px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-300"
                   >
                     {tech}
                   </span>
