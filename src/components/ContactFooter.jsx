@@ -21,6 +21,8 @@ export default function ContactFooter() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   const handleCopy = (key, val) => {
     navigator.clipboard.writeText(val);
@@ -28,11 +30,55 @@ export default function ContactFooter() {
     setTimeout(() => setCopied(null), 2000);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
-    setFormState({ name: "", email: "", message: "" });
+    setSending(true);
+    setError("");
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          message: formState.message,
+          _subject: `New Portfolio Message from ${formState.name}`,
+          _captcha: "false",
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || data.success === "false" || data.success === false) {
+        const subject = encodeURIComponent(`Portfolio Message from ${formState.name}`);
+        const body = encodeURIComponent(
+          `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`
+        );
+        window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+        setError(
+          data.message ||
+            "Opening your email app so your message is delivered directly."
+        );
+        return;
+      }
+
+      setSubmitted(true);
+      setFormState({ name: "", email: "", message: "" });
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch {
+      const subject = encodeURIComponent(`Portfolio Message from ${formState.name}`);
+      const body = encodeURIComponent(
+        `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`
+      );
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      setError("Opening your email app to send directly to " + profile.email);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -176,17 +222,23 @@ export default function ContactFooter() {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-4 pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blue-600 text-white font-semibold text-sm hover:bg-blue-500 transition-all cursor-pointer shadow-lg shadow-blue-500/20"
+                disabled={sending}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blue-600 text-white font-semibold text-sm hover:bg-blue-500 disabled:opacity-60 transition-all cursor-pointer shadow-lg shadow-blue-500/20"
               >
                 <Send className="w-4 h-4" />
-                <span>Send Message</span>
+                <span>{sending ? "Sending..." : "Send Message"}</span>
               </button>
               {submitted && (
                 <span className="text-xs font-mono text-emerald-400">
                   ✓ Your message has been sent!
+                </span>
+              )}
+              {error && (
+                <span className="text-xs font-mono text-rose-400">
+                  {error}
                 </span>
               )}
             </div>

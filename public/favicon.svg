@@ -1,26 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="sg-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0a0f1f"/>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
       <stop offset="100%" stop-color="#050507"/>
     </linearGradient>
-    <linearGradient id="sg-accent" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#60a5fa"/>
-      <stop offset="100%" stop-color="#2563eb"/>
+    <linearGradient id="spark-grad" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#sg-bg)" stroke="url(#sg-accent)" stroke-width="3"/>
-  <text
-    x="50%"
-    y="53%"
-    dominant-baseline="middle"
-    text-anchor="middle"
-    fill="#ffffff"
-    font-family="system-ui, -apple-system, sans-serif"
-    font-weight="800"
-    font-size="26"
-    letter-spacing="-1"
-  >
-    SG
-  </text>
+  <rect width="64" height="64" rx="18" fill="url(#bg-grad)" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="2.5"/>
+  <!-- 4-Point Geometric Spark / Star -->
+  <path
+    d="M32 10C33.5 23 41 30.5 54 32C41 33.5 33.5 41 32 54C30.5 41 23 33.5 10 32C23 30.5 30.5 23 32 10Z"
+    fill="url(#spark-grad)"
+  />
+  <circle cx="32" cy="32" r="4.5" fill="#ffffff"/>
 </svg>
