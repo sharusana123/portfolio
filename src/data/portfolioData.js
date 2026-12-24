@@ -13,7 +13,7 @@ export const profile = {
   email: "sharusana28@gmail.com",
   availability: "Open to Java & Backend Developer Roles",
   summary:
-    "Java Developer and B.Tech student skilled in Core Java, Spring Boot, JDBC, REST APIs, SQL and PostgreSQL. Experience developing applications with object-oriented programming, CRUD operations and backend logic. Also developed Python-based PDF processing tools and improved UI/UX at Simmatrix Academy.",
+    "I am a B.Tech student interested in software development, especially Java and Full Stack Development. I enjoy learning new technologies, solving problems, and developing useful applications. I am a quick learner, hardworking, and responsible. I focus on completing my work on time, improving my skills, and giving my best in every task.",
   links: {
     github: "https://github.com/",
     linkedin: "https://linkedin.com/",
@@ -104,7 +104,7 @@ export const skillCategories = [
 export const experiences = [
   {
     role: "Software Developer",
-    company: "Simmatrix Academy | PDFWithUs",
+    company: "Simatrix Academy | PDFWithUs",
     location: "Product & Platform",
     period: "Oct 2026 – Dec 2026",
     type: "Software Development",
@@ -113,6 +113,10 @@ export const experiences = [
       "Designed and refined PDF tool user interfaces, improving usability and navigation workflows.",
     ],
     stack: ["Python", "PDF Processing", "UI/UX", "Backend Logic"],
+    links: [
+      { label: "Simatrix Academy", href: "https://simatrixacademy.com" },
+      { label: "PDFWithUs", href: "https://pdfwithus.com" },
+    ],
   },
   {
     role: "Project Management Intern",

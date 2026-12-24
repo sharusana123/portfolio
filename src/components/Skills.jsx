@@ -28,7 +28,7 @@ export default function Skills() {
       >
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-400 mb-2">
-            02 / Technical Skills
+            04 / Technical Skills
           </p>
           <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
             Core stack &amp; engineering toolkit.

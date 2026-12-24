@@ -70,3 +70,37 @@
 .animate-pulse-slow {
   animation: pulse-slow 8s ease-in-out infinite;
 }
+
+/* 3D Extruded Bevel Text Effect matching sky -> teal -> violet gradient */
+.text-3d-extrude {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  color: #0e7490;
+  text-shadow:
+    1px 1px 0 #0284c7,
+    2px 2px 0 #0f766e,
+    3px 3px 0 #1e3a8a,
+    4px 4px 0 #1e1b4b,
+    5px 5px 0 #0f172a,
+    6px 6px 0 #050507,
+    8px 10px 18px rgba(0, 0, 0, 0.85);
+}
+
+.text-3d-extrude::after {
+  content: attr(data-char);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    #38bdf8 0%,
+    #5eead4 50%,
+    #a78bfa 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  pointer-events: none;
+}

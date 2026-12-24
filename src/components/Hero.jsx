@@ -16,13 +16,12 @@ export default function Hero({ ready }) {
     <section
       id="home"
       className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden bg-grid-pattern"
-      style={{ perspective: "1000px" }}
     >
       {/* Subtle Ambient Glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[620px] h-[380px] bg-blue-600/12 rounded-full blur-[130px] pointer-events-none" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-5 md:px-8 w-full text-center space-y-6">
-        {/* Line 1: Hi, I'm Sharulekha. */}
+        {/* Clean Bold Two-Line Hero */}
         <motion.h1
           initial={{ opacity: 0, y: 24, scale: 0.96 }}
           animate={
@@ -31,9 +30,11 @@ export default function Hero({ ready }) {
               : { opacity: 0, y: 24, scale: 0.96 }
           }
           transition={{ type: "spring", stiffness: 210, damping: 20, delay: 0.1 }}
-          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.08] text-white"
+          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.08]"
         >
-          Hi, I&apos;m Sharulekha.
+          <span className="block bg-gradient-to-r from-sky-400 via-teal-300 to-violet-400 bg-clip-text text-transparent">
+            Hi, I&apos;m Sharulekha.
+          </span>
           <span className="block mt-1 bg-gradient-to-r from-sky-400 via-teal-300 to-violet-400 bg-clip-text text-transparent">
             I build Java apps.
           </span>

@@ -1,15 +1,18 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import IntroOverlay from "./components/IntroOverlay";
 import Navbar from "./components/Navbar";
-import CommandPalette from "./components/CommandPalette";
 import Hero from "./components/Hero";
-import AboutEducation from "./components/AboutEducation";
-import Skills from "./components/Skills";
-import Experience from "./components/Experience";
-import Projects from "./components/Projects";
-import CertificationsHackathons from "./components/CertificationsHackathons";
-import ContactFooter from "./components/ContactFooter";
+
+const CommandPalette = lazy(() => import("./components/CommandPalette"));
+const AboutEducation = lazy(() => import("./components/AboutEducation"));
+const Projects = lazy(() => import("./components/Projects"));
+const Experience = lazy(() => import("./components/Experience"));
+const Skills = lazy(() => import("./components/Skills"));
+const CertificationsHackathons = lazy(() =>
+  import("./components/CertificationsHackathons")
+);
+const ContactFooter = lazy(() => import("./components/ContactFooter"));
 
 export default function App() {
   const [introDone, setIntroDone] = useState(false);
@@ -22,23 +25,31 @@ export default function App() {
       </AnimatePresence>
 
       <Navbar onOpenCommand={() => setCommandOpen(true)} />
-      <CommandPalette
-        open={commandOpen}
-        onClose={(val) =>
-          setCommandOpen(typeof val === "boolean" ? val : !commandOpen)
-        }
-      />
+      {commandOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            open={commandOpen}
+            onClose={(val) =>
+              setCommandOpen(typeof val === "boolean" ? val : !commandOpen)
+            }
+          />
+        </Suspense>
+      )}
 
       <main>
         <Hero ready={introDone} />
-        <AboutEducation />
-        <Skills />
-        <Experience />
-        <Projects />
-        <CertificationsHackathons />
+        <Suspense fallback={null}>
+          <AboutEducation />
+          <Projects />
+          <Experience />
+          <Skills />
+          <CertificationsHackathons />
+        </Suspense>
       </main>
 
-      <ContactFooter />
+      <Suspense fallback={null}>
+        <ContactFooter />
+      </Suspense>
     </div>
   );
 }

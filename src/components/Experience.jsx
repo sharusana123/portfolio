@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { Briefcase, ExternalLink, MapPin } from "lucide-react";
 import { experiences } from "../data/portfolioData";
 
 export default function Experience() {
@@ -57,11 +57,6 @@ export default function Experience() {
                     </span>
                   </div>
                 </div>
-
-                <div className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-400 bg-white/[0.04] border border-white/10 px-3 py-1.5 rounded-xl self-start">
-                  <Calendar className="w-3.5 h-3.5 text-blue-400" />
-                  {exp.period}
-                </div>
               </div>
 
               <ul className="space-y-2 mb-5">
@@ -76,15 +71,34 @@ export default function Experience() {
                 ))}
               </ul>
 
-              <div className="flex flex-wrap gap-2">
-                {exp.stack.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs font-mono px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/10 text-zinc-300"
-                  >
-                    {tag}
-                  </span>
-                ))}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-2">
+                  {exp.stack.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-xs font-mono px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/10 text-zinc-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {exp.links && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {exp.links.map((link) => (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 hover:bg-blue-500/20 hover:text-white transition-all"
+                      >
+                        <span>{link.label}</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>

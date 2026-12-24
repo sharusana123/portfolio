@@ -26,7 +26,7 @@ export default function Projects() {
       >
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-400 mb-2">
-            04 / Featured Projects
+            02 / Featured Projects
           </p>
           <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
             Selected work.
